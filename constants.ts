@@ -1,0 +1,91 @@
+import { Customer, CustomerStatus } from './types';
+
+// EXTENSIBILITY: This is where you would configure API endpoints if moving to a backend.
+export const APP_CONFIG = {
+  appName: 'Nexus CRM',
+  localStorageKey: 'nexus_crm_data_v1',
+  itemsPerPage: 10,
+};
+
+export const INITIAL_DATA: Customer[] = [
+  {
+    id: '1',
+    name: 'Alice Freeman',
+    company: 'TechFlow Solutions',
+    email: 'alice@techflow.com',
+    phone: '(555) 123-4567',
+    industry: 'Technology',
+    status: CustomerStatus.ACTIVE,
+    lastContactDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
+    notes: 'Key decision maker for Q3 project.',
+    interactions: [
+      { id: 'i1', date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), type: 'Call', content: 'Discussed renewal contract.' },
+    ],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    name: 'Bob Smith',
+    company: 'Construct Co',
+    email: 'bob@constructco.com',
+    phone: '(555) 987-6543',
+    industry: 'Construction',
+    status: CustomerStatus.LEAD,
+    lastContactDate: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(), // 15 days ago (Overdue)
+    notes: 'Interested in premium plan, needs follow up.',
+    interactions: [],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    name: 'Catherine Lee',
+    company: 'Green Leaf Markets',
+    email: 'cathy@greenleaf.com',
+    phone: '(555) 456-7890',
+    industry: 'Retail',
+    status: CustomerStatus.ACTIVE,
+    lastContactDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    notes: '',
+    interactions: [],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    name: 'David Wong',
+    company: 'Wong Financials',
+    email: 'david@wongfin.com',
+    phone: '(555) 222-3333',
+    industry: 'Finance',
+    status: CustomerStatus.INACTIVE,
+    lastContactDate: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+    notes: 'Churned due to budget cuts.',
+    interactions: [],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: '5',
+    name: 'Eva Martinez',
+    company: 'Solaris Energy',
+    email: 'eva@solaris.com',
+    phone: '(555) 777-8888',
+    industry: 'Energy',
+    status: CustomerStatus.LEAD,
+    lastContactDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    notes: 'Met at conference.',
+    interactions: [],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: '6',
+    name: 'Frank Miller',
+    company: 'Miller Logistics',
+    email: 'frank@millerlog.com',
+    phone: '(555) 999-0000',
+    industry: 'Logistics',
+    status: CustomerStatus.LEAD,
+    lastContactDate: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+    notes: 'Needs shipping optimization software.',
+    interactions: [],
+    createdAt: new Date().toISOString(),
+  },
+];
